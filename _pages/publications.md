@@ -21,13 +21,13 @@ description: "Selected publications, working papers and current work by Francesc
 {% endfor %}
 </ul>
 
-{% comment %} Working papers: curated in _data/publications.yml. Current work: generated weekly from the
-drafts in the project repositories (the local config -> _data/current_work.json). {% endcomment %}
+{% comment %} Working papers and current work: generated weekly from the 'Current work' section of the
+CV source (_data/current_work.json); edit the CV, not this page. {% endcomment %}
 
 ## Working papers
 
 <ul class="pubs">
-{% for p in site.data.publications.working_papers %}
+{% for p in site.data.current_work.working_papers %}
   <li>
     <span class="pub__title">{% if p.url and p.url != "" %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</span><br>
     <span class="pub__authors">{{ p.authors }}</span>
@@ -41,7 +41,7 @@ drafts in the project repositories (the local config -> _data/current_work.json)
 <ul class="pubs">
 {% for p in site.data.current_work.papers %}
   <li>
-    <span class="pub__title">{{ p.title }}</span><br>
+    <span class="pub__title">{% if p.url and p.url != "" %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</span><br>
     <span class="pub__authors">{{ p.authors }}</span>
   </li>
 {% endfor %}

@@ -6,8 +6,9 @@ update_site.py — refresh the website's generated content. Never commits or pus
      keep journal articles, merge duplicates, write _data/openalex.json.
   2. CV: copy the latest compiled CV into the site (recompiling into a temp
      folder first if the .tex is newer than the .pdf).
-  3. Current work: title and authors from the newest draft in each selected
-     project folder, written to _data/current_work.json.
+  3. Working papers and current work: read from the 'Current work' section of
+     the CV source (the single source), written to _data/current_work.json.
+     Project drafts are only checked for papers the CV does not list yet.
   4. Report: write UPDATE_REPORT.md listing what changed and what needs a
      human decision (new articles, working papers that look published, new drafts).
 
@@ -277,7 +278,7 @@ def strip_cmd(s, cmd):
 
 
 ACCENTS = {"\\'e": "é", "\\'a": "á", "\\'i": "í", "\\'o": "ó", "\\`a": "à", "\\`e": "è", "\\`o": "ò",
-           '\\"o': "ö", '\\"u': "ü", "\\c{c}": "ç", "\\c c": "ç", "\\~n": "ñ"}
+           '\\"o': "ö", '\\"u': "ü", "\\c{c}": "ç", "\\c c": "ç", "\\~n": "ñ", "\\~a": "ã", "\\~o": "õ"}
 
 
 def clean_tex(s):
@@ -344,52 +345,61 @@ def unlisted_drafts(root, listed):
     return found
 
 
-def build_current_work():
-    if not CW.get("projects_root"):
-        return None, ["No current_work settings in the config — Current work not updated"]
-    cfg = CW
-    root = Path(cfg["projects_root"]).expanduser()
-    if not root.is_dir():
-        return None, ["projects folder not reachable — Current work not updated"]
-    papers, notes = [], []
-    for e in cfg["projects"]:
+def cv_papers():
+    """Items of the CV's 'Current work' section -> {"working_papers": [...], "papers": [...]}."""
+    tex = CV_DIR / f"{CV_NAME}.tex" if CV_DIR else None
+    if not tex or not tex.exists():
+        return None, [f"CV source {tex} not found — working papers and current work not updated"]
+    txt = tex.read_text(encoding="utf-8")
+    sec = re.search(r"\\ecvsection\{Current work\}(.*?)\\end\{enumerate\}", txt, re.S)
+    if not sec:
+        return None, ["No 'Current work' list in the CV source — working papers and current work not updated"]
+    out, notes = {"updated": date.today().isoformat(), "working_papers": [], "papers": []}, []
+    for item in re.split(r"\\item\b", sec.group(1))[1:]:
+        m = re.match(r"\s*(.*?),\s*`(.*?)',\s*(.*)", item.strip(), re.S)   # authors, `title', status
+        if not m:
+            notes.append(f"CV item not read (expected: authors, `title', status): {clean_tex(item)[:80]}")
+            continue
+        authors, title, rest = m.groups()
+        url = re.search(r"\\href\{([^}]*)\}", rest)
+        rest = rest.split("\\href", 1)[0]
+        journal = re.search(r"\\textit\{([^}]*)\}", rest)
+        words = clean_tex(rest.split("\\textit", 1)[0])
+        status = words if not journal else f"{words} {clean_tex(journal.group(1))}" if words.endswith(" to") \
+            else f"{words}, {clean_tex(journal.group(1))}"
+        paper = {"title": clean_tex(title), "authors": clean_tex(authors), "status": status,
+                 "url": url.group(1) if url else ""}
+        out["papers" if status.startswith("in preparation") else "working_papers"].append(paper)
+    if not out["papers"] and not out["working_papers"]:
+        return None, ["CV 'Current work' list is empty — working papers and current work not updated"]
+    return out, notes
+
+
+def drafts_missing_from_cv(cv_titles):
+    """Report only: drafts of the configured projects whose title the CV does not list, and new drafts."""
+    root = Path(CW.get("projects_root", "")).expanduser()
+    if not CW.get("projects_root") or not root.is_dir():
+        return ["projects folder not reachable — drafts not checked against the CV"]
+    notes = []
+    for e in CW.get("projects", []):
         if not e.get("include"):
             continue
-        add = e.get("authors_add", [])            # co-authors the drafts do not list yet
-        hit = newest_draft(root / e["project"], e.get("drafts", []), require_fr=not add)
-        if not hit and not (e.get("title") and e.get("authors")):
-            notes.append(f"{e['project']}: no draft found for {e.get('drafts')} — kept off the page")
-            continue
-        path, title, authors = hit or (None, "", [])
-        authors = [cfg.get("name_fixes", {}).get(a, a) for a in authors]
-        for a in add:
-            if a in authors:
-                continue
-            surnames = [n.split()[-1] for n in authors]
-            if authors and surnames == sorted(surnames):   # alphabetical list: keep it alphabetical
-                authors.insert(sum(s < a.split()[-1] for s in surnames), a)
-            else:
-                authors.append(a)
-        papers.append({"project": e["project"],
-                       "title": e.get("title") or title,
-                       "authors": e.get("authors") or ", ".join(authors),
-                       "status": e.get("status", "in preparation"),
-                       "draft": str(path.relative_to(root)) if path else "manual entry"})
-    new = unlisted_drafts(root, {e["project"] for e in cfg["projects"]})
+        hit = newest_draft(root / e["project"], e.get("drafts", []), require_fr=not e.get("authors_add"))
+        if hit and norm_title(hit[1]) not in cv_titles:
+            notes.append(f"Draft not in the CV's Current work: {hit[1]} (`{hit[0].relative_to(root)}`) "
+                         f"— add it to the CV if it is a paper, or set include=false")
+    new = unlisted_drafts(root, {e["project"] for e in CW.get("projects", [])})
     notes += [f"NEW draft not yet classified: {d} — add the project to the config" for d in new]
-    return {"updated": date.today().isoformat(), "papers": papers}, notes
+    return notes
 
 
 # =============================================================================
 # 4. Report and main
 # =============================================================================
-def curated_titles_and_dois():
-    """Read titles/DOIs from publications.yml with a regex (no PyYAML needed)."""
+def curated_dois():
+    """DOIs of the selected publications in publications.yml, read with a regex (no PyYAML needed)."""
     txt = CURATED.read_text(encoding="utf-8")
-    dois = {d.lower() for d in re.findall(r'^\s*doi:\s*"([^"]+)"', txt, re.M) if d}
-    wps = txt.split("working_papers:", 1)[-1]
-    wp_titles = re.findall(r'^\s*title:\s*"([^"]+)"', wps, re.M)
-    return dois, wp_titles
+    return {d.lower() for d in re.findall(r'^\s*doi:\s*"([^"]+)"', txt, re.M) if d}
 
 
 def main():
@@ -398,17 +408,21 @@ def main():
     data, rejected = build_publications()
     OUT_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     cv_msg = sync_cv()
-    old_cw = json.loads(CW_JSON.read_text()) if CW_JSON.exists() else {"papers": []}
-    cw, cw_notes = build_current_work()
+    old_cw = json.loads(CW_JSON.read_text()) if CW_JSON.exists() else {}
+    cw, cw_notes = cv_papers()
     if cw is not None:
-        public = {"updated": cw["updated"],
-                  "papers": [{k: p[k] for k in ("title", "authors", "status")} for p in cw["papers"]]}
-        CW_JSON.write_text(json.dumps(public, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        CW_JSON.write_text(json.dumps(cw, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    cv_list = (cw or {}).get("working_papers", []) + (cw or {}).get("papers", [])
+    old_list = old_cw.get("working_papers", []) + old_cw.get("papers", [])
+    old_t = {(p["title"], p["authors"], p["status"]) for p in old_list}
+    changed = [p for p in cv_list if (p["title"], p["authors"], p["status"]) not in old_t]
+    dropped = [p["title"] for p in old_list if p["title"] not in {q["title"] for q in cv_list}] if cw else []
+    cw_notes += drafts_missing_from_cv({norm_title(p["title"]) for p in cv_list})
 
     old_ids = {a["id"] for a in old["articles"]}
     new_arts = [a for a in data["articles"] if a["id"] not in old_ids] if old_ids else []
-    sel_dois, wp_titles = curated_titles_and_dois()
-    wp_titles += [p["title"] for p in (cw or {}).get("papers", [])]   # a draft that got published is flagged too
+    sel_dois = curated_dois()
+    wp_titles = [p["title"] for p in cv_list]                         # a CV paper that got published is flagged
     art_titles = {norm_title(a["title"]): a for a in data["articles"]}
     published_wps = [(t, art_titles[norm_title(t)]) for t in wp_titles if norm_title(t) in art_titles]
     recent_unselected = [a for a in data["articles"]
@@ -423,16 +437,15 @@ def main():
         lines += ["## New journal articles since the last update", ""]
         lines += [f"- {a['year']} — {a['title']} — *{a['journal']}* (doi {a['doi']})" for a in new_arts] + [""]
     if published_wps:
-        lines += ["## Working papers that now look published (move them to `selected` or delete)", ""]
+        lines += ["## CV papers that now look published (move them to the CV's publications and to `selected`)", ""]
         lines += [f"- {t} → *{a['journal']}* {a['year']}" for t, a in published_wps] + [""]
     if recent_unselected:
         lines += ["## Recent articles not in the selected list (add to `_data/publications.yml` if relevant)", ""]
         lines += [f"- {a['year']} — {a['title']} — *{a['journal']}*" for a in recent_unselected] + [""]
     if cw is not None:
-        old_t = {(p["title"], p["authors"]) for p in old_cw["papers"]}
-        lines += ["## Current work (from project drafts)", ""]
-        lines += [f"- {'**changed** ' if (p['title'], p['authors']) not in old_t else ''}{p['title']} — "
-                  f"{p['authors']} (`{p['draft']}`)" for p in cw["papers"]] + [""]
+        lines += ["## Working papers and current work (from the CV's Current work section)", ""]
+        lines += [f"- {'**changed** ' if p in changed else ''}{p['title']} — {p['authors']} ({p['status']})"
+                  for p in cv_list] + [f"- **removed** {t}" for t in dropped] + [""]
     if cw_notes:
         lines += [f"- {n}" for n in cw_notes] + [""]
     if rejected:
@@ -443,14 +456,13 @@ def main():
 
     # Events for the notification: only what is new since the previous report counts,
     # so a pending suggestion is announced once, not every week.
-    old_t = {(p["title"], p["authors"]) for p in old_cw["papers"]}
     return {
         "date": data["updated"],
         "cv": cv_msg if cv_msg.startswith("CV updated") else "",
-        "cw_changed": [p["title"] for p in (cw or {}).get("papers", []) if (p["title"], p["authors"]) not in old_t],
+        "cw_changed": [p["title"] for p in changed] + dropped,
         "new_arts": [a for a in new_arts if a["title"] not in prev_report],
         "published_wps": [(t, a) for t, a in published_wps if f"{t} →" not in prev_report],
-        "new_drafts": [n for n in cw_notes if n.startswith("NEW draft") and n not in prev_report],
+        "new_drafts": [n for n in cw_notes if n.startswith(("NEW draft", "Draft not in")) and n not in prev_report],
     }
 
 

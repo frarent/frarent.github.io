@@ -1,12 +1,12 @@
 # =============================================================================
 # Curated lists for the Publications page (edit by hand).
 #   selected       : the most relevant refereed articles, shown first
-#   working_papers : papers under review / R&R (papers in preparation come from the project
-#                    drafts: the local config -> _data/current_work.json)
+# Working papers and current work are NOT here: the weekly update reads them from the
+# 'Current work' section of the CV source and writes _data/current_work.json.
 # The weekly update (scripts/update_site.py) checks OpenAlex and flags new articles and
-# working papers that look published in UPDATE_REPORT.md.
-# The `doi` field (bare, no https://doi.org/) is also how the update script
-# recognises a working paper that has since been published.
+# CV papers that look published in UPDATE_REPORT.md.
+# The `doi` field (bare, no https://doi.org/) is how the update script recognises an
+# article that is already in the selected list.
 # =============================================================================
 
 selected:
@@ -104,21 +104,3 @@ selected:
     pages: "70–83"
     doi: "10.1016/j.ijindorg.2013.11.001"
 
-working_papers:
-  - authors: "Santoleri, P., Rentocchini, F., Lelli, F."
-    title: "LLM-assisted proposal writing in competitive R&D funding: evidence from Horizon Europe"
-    status: "under review"
-    url: "https://publications.jrc.ec.europa.eu/repository/handle/JRC146131"
-    doi: ""
-
-  - authors: "Amaral, S., Czarnitzki, D., Domnick, C., Napolitano, L., Rentocchini, F."
-    title: "Financial constraints for innovation in European SMEs: the mitigating role of intellectual property rights"
-    status: "revise and resubmit"
-    url: ""
-    doi: ""
-
-  - authors: "Cicerone, G., Losacker, S., Montresor, S., Rentocchini, F."
-    title: "Does environmental innovation scale up with urbanisation? Evidence from functional urban areas across OECD countries"
-    status: "under review"
-    url: ""
-    doi: ""

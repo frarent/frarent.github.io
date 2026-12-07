@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-07",
  "source": "OpenAlex",
  "metrics": {
   "works": 89,
   "n_articles": 36,
-  "citations": 2979,
+  "citations": 2997,
   "h_index": 26
  },
  "citations_by_doi": {
-  "10.1007/s11187-017-9933-z": 536,
-  "10.1080/00343404.2022.2092610": 186,
-  "10.1080/13662716.2023.2254272": 135,
-  "10.1016/j.respol.2016.12.003": 191,
-  "10.1016/j.technovation.2011.12.005": 188,
+  "10.1007/s11187-017-9933-z": 543,
+  "10.1080/00343404.2022.2092610": 188,
+  "10.1080/13662716.2023.2254272": 138,
+  "10.1016/j.technovation.2011.12.005": 190,
+  "10.1016/j.respol.2016.12.003": 189,
   "10.1080/13662716.2014.879252": 185,
-  "10.1007/s11187-017-9939-6": 142,
-  "10.1016/j.respol.2019.05.008": 137,
+  "10.1007/s11187-017-9939-6": 143,
+  "10.1016/j.respol.2019.05.008": 139,
+  "10.1080/13662716.2022.2109455": 77,
   "10.1016/j.respol.2024.105002": 62,
   "10.2139/ssrn.1283573": 141,
-  "10.1111/radm.12347": 115,
+  "10.1111/radm.12347": 116,
   "10.1016/j.respol.2020.103960": 89,
-  "10.1093/icc/dtab041": 77,
-  "10.1080/13662716.2022.2109455": 77,
+  "10.1093/icc/dtab041": 78,
   "10.1016/j.respol.2022.104658": 45,
   "10.1016/j.ijindorg.2013.11.001": 67,
   "10.1093/icc/dtx044": 59,
@@ -32,16 +32,16 @@
   "10.1016/j.respol.2016.04.010": 35,
   "10.1007/s40812-020-00159-6": 35,
   "10.1007/s11403-012-0087-4": 38,
+  "10.1007/s40821-025-00301-1": 6,
   "10.1080/10438599.2012.656524": 33,
   "10.1016/j.respol.2014.12.005": 31,
   "10.1080/03075079.2023.2184788": 16,
-  "10.1016/j.techfore.2013.04.018": 25,
+  "10.1016/j.techfore.2013.04.018": 26,
   "10.1016/j.infoecopol.2010.12.002": 21,
   "10.1016/j.drugpo.2012.03.003": 11,
-  "10.1007/s40821-025-00301-1": 6,
   "10.4018/jossp.2010070101": 9,
   "10.2139/ssrn.1837283": 8,
-  "10.13140/rg.2.2.36771.96809": 8,
+  "10.13140/rg.2.2.36771.96809": 7,
   "10.1007/978-3-030-84669-5_7": 7,
   "10.4000/rei.5212": 3,
   "10.2139/ssrn.2850425": 3,
@@ -103,9 +103,9 @@
   },
   {
    "id": "W4409177458",
-   "title": "On the Geography of New Green-Tech-Based Firms (Ngtbf): The Role of “Green Demand” Across Eu28 Regions",
+   "title": "On the geography of new green-tech-based firms (NGTBF): the role of “green demand” across EU28 regions",
    "authors": "Francesco Lelli, Francesco Rentocchini, Sandro Montresor",
-   "year": 2024,
+   "year": 2025,
    "journal": "Eurasian Business Review",
    "volume": "15(3)",
    "pages": "681–713",
@@ -143,7 +143,7 @@
    "volume": "30(7)",
    "pages": "755–765",
    "doi": "10.1080/13662716.2023.2254272",
-   "citations": 135
+   "citations": 138
   },
   {
    "id": "W4323359486",
@@ -165,7 +165,7 @@
    "volume": "57(2)",
    "pages": "330–343",
    "doi": "10.1080/00343404.2022.2092610",
-   "citations": 186
+   "citations": 188
   },
   {
    "id": "W2972358271",
@@ -177,6 +177,17 @@
    "pages": "104658",
    "doi": "10.1016/j.respol.2022.104658",
    "citations": 45
+  },
+  {
+   "id": "W4294796016",
+   "title": "The wealth of (Open Data) nations? Open government data, country-level institutions and entrepreneurial activity",
+   "authors": "Franz Huber, Alan Ponce, Francesco Rentocchini, Thomas Wainwright",
+   "year": 2022,
+   "journal": "Industry and Innovation",
+   "volume": "29(8)",
+   "pages": "992–1023",
+   "doi": "10.1080/13662716.2022.2109455",
+   "citations": 77
   },
   {
    "id": "W3200687333",
@@ -198,7 +209,7 @@
    "volume": "31(1)",
    "pages": "112–136",
    "doi": "10.1093/icc/dtab041",
-   "citations": 77
+   "citations": 78
   },
   {
    "id": "W3015285384",
@@ -212,15 +223,15 @@
    "citations": 89
   },
   {
-   "id": "W4294796016",
-   "title": "The Wealth of (Open Data) Nations? Examining the Interplay of Open Government Data and Country-level Institutions for Entrepreneurial Activity at the Country-level",
-   "authors": "Franz Huber, Alan Ponce, Francesco Rentocchini, Thomas Wainwright",
+   "id": "W3022427171",
+   "title": "The rush for patents in the Fourth Industrial Revolution",
+   "authors": "Mario Benassi, Elena Grinza, Francesco Rentocchini",
    "year": 2020,
-   "journal": "Industry and Innovation",
-   "volume": "29(8)",
-   "pages": "992–1023",
-   "doi": "10.1080/13662716.2022.2109455",
-   "citations": 77
+   "journal": "Journal of Industrial and Business Economics",
+   "volume": "47(4)",
+   "pages": "559–588",
+   "doi": "10.1007/s40812-020-00159-6",
+   "citations": 35
   },
   {
    "id": "W2947863870",
@@ -231,18 +242,7 @@
    "volume": "48(9)",
    "pages": "103799",
    "doi": "10.1016/j.respol.2019.05.008",
-   "citations": 137
-  },
-  {
-   "id": "W3022427171",
-   "title": "The Rush for Patents in the Fourth Industrial Revolution: An Exploration of Patenting Activity at the European Patent Office",
-   "authors": "Mario Benassi, Elena Grinza, Francesco Rentocchini",
-   "year": 2019,
-   "journal": "Journal of Industrial and Business Economics",
-   "volume": "47(4)",
-   "pages": "559–588",
-   "doi": "10.1007/s40812-020-00159-6",
-   "citations": 35
+   "citations": 139
   },
   {
    "id": "W2901348326",
@@ -253,7 +253,7 @@
    "volume": "50(1)",
    "pages": "31–46",
    "doi": "10.1111/radm.12347",
-   "citations": 115
+   "citations": 116
   },
   {
    "id": "W2789819847",
@@ -275,7 +275,7 @@
    "volume": "52(4)",
    "pages": "759–771",
    "doi": "10.1007/s11187-017-9933-z",
-   "citations": 536
+   "citations": 543
   },
   {
    "id": "W2727599045",
@@ -297,7 +297,7 @@
    "volume": "46(2)",
    "pages": "497–509",
    "doi": "10.1016/j.respol.2016.12.003",
-   "citations": 191
+   "citations": 189
   },
   {
    "id": "W2765294902",
@@ -308,7 +308,7 @@
    "volume": "52(4)",
    "pages": "891–904",
    "doi": "10.1007/s11187-017-9939-6",
-   "citations": 142
+   "citations": 143
   },
   {
    "id": "W2397191519",
@@ -374,7 +374,7 @@
    "volume": "80(8)",
    "pages": "1535–1545",
    "doi": "10.1016/j.techfore.2013.04.018",
-   "citations": 25
+   "citations": 26
   },
   {
    "id": "W2021303369",
@@ -386,6 +386,17 @@
    "pages": "145–165",
    "doi": "10.1007/s11403-012-0087-4",
    "citations": 38
+  },
+  {
+   "id": "W3124159681",
+   "title": "Inventors and entrepreneurs in academia: What types of skills and experience matter?",
+   "authors": "Pablo D'Este, Surya Mahdi, Andy Neely, Francesco Rentocchini",
+   "year": 2012,
+   "journal": "Technovation",
+   "volume": "32(5)",
+   "pages": "293–303",
+   "doi": "10.1016/j.technovation.2011.12.005",
+   "citations": 190
   },
   {
    "id": "W2103656638",
@@ -430,17 +441,6 @@
    "pages": "141–168",
    "doi": "10.4000/rei.5212",
    "citations": 3
-  },
-  {
-   "id": "W3124159681",
-   "title": "Inventors and Entrepreneurs in Academia: What Types of Skills and Experience Matter?",
-   "authors": "Pablo D'Este, Surya Mahdi, Andy Neely, Francesco Rentocchini",
-   "year": 2011,
-   "journal": "Technovation",
-   "volume": "32(5)",
-   "pages": "293–303",
-   "doi": "10.1016/j.technovation.2011.12.005",
-   "citations": 188
   },
   {
    "id": "W3123605942",

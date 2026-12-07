@@ -1,35 +1,61 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-07",
+ "working_papers": [
+  {
+   "title": "Financial constraints for innovation in European SMEs: the mitigating role of intellectual property rights",
+   "authors": "S. Amaral, D. Czarnitzki, C. Domnick, L. Napolitano and F. Rentocchini",
+   "status": "revise and resubmit, Industry and Innovation",
+   "url": ""
+  },
+  {
+   "title": "LLM-assisted proposal writing in competitive R&D funding: Evidence from Horizon Europe",
+   "authors": "P. Santoleri, F. Rentocchini and F. Lelli",
+   "status": "revise and resubmit, Research Policy",
+   "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC146131"
+  },
+  {
+   "title": "Does environmental innovation scale up with urbanisation? Evidence from functional urban areas across OECD countries",
+   "authors": "G. Cicerone, S. Losacker, S. Montresor and F. Rentocchini",
+   "status": "under review, Industry and Innovation",
+   "url": ""
+  },
+  {
+   "title": "Walking the Green Line: Government-Supported R&D and the Knowledge Spillovers of Clean Technologies in the US",
+   "authors": "F. Rentocchini, A. Vezzani, S. Montresor and G. Orsatti",
+   "status": "under review, Research Policy",
+   "url": "https://doi.org/10.2139/ssrn.4439508"
+  }
+ ],
  "papers": [
   {
    "title": "Superstars Have the Power? Technological M&As and Firm Markups",
-   "authors": "Cecilia Seri, Elena Zaurino, Maria Martinez Cillero, Lorenzo Napolitano, Francesco Rentocchini",
-   "status": "in preparation"
+   "authors": "C. Seri, E. Zaurino, M. Martinez Cillero, L. Napolitano and F. Rentocchini",
+   "status": "in preparation",
+   "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC145729"
   },
   {
    "title": "Moneytalks: spatial proximity and Venture Capital investments in green start-ups",
-   "authors": "Davide Consoli, Francesco Lelli, Sandro Montresor, François Perruchas, Francesco Rentocchini",
-   "status": "in preparation"
+   "authors": "D. Consoli, F. Lelli, S. Montresor, F. Perruchas and F. Rentocchini",
+   "status": "in preparation",
+   "url": ""
   },
   {
-   "title": "Exposure to critical raw materials and innovation: Evidence from the Industrial R&D Investment Scoreboard",
-   "authors": "Viviana Mirenzi, Gianluca Orsatti, Francesco Quatraro, Francesco Rentocchini",
-   "status": "in preparation"
+   "title": "The Transition is in the Details: Evidence on Firm Greenness and Wage Inequality from Portuguese Administrative Data",
+   "authors": "M. Fana, C. Domnick and F. Rentocchini",
+   "status": "in preparation",
+   "url": ""
   },
   {
    "title": "Automation technologies and employment inside business groups: evidence from the world's top R&D investors",
-   "authors": "Giacomo Damioli, Marco Vivarelli, Francesco Rentocchini",
-   "status": "in preparation"
+   "authors": "G. Damioli, M. Vivarelli and F. Rentocchini",
+   "status": "in preparation",
+   "url": ""
   },
   {
    "title": "Building Back Greener? Natural Disasters, Entry, and Green Employment",
-   "authors": "Clério António João, Giacomo Roberto Lupi, Francesco Rentocchini, Ugo Rizzo",
-   "status": "in preparation"
-  },
-  {
-   "title": "Walking the Green Line: Government Sponsored R&D and Clean Technologies in the US",
-   "authors": "Francesco Rentocchini, Antonio Vezzani, Sandro Montresor, Gianluca Orsatti",
-   "status": "in preparation"
+   "authors": "C. A. João, G. R. Lupi, F. Rentocchini and U. Rizzo",
+   "status": "in preparation",
+   "url": ""
   }
  ]
 }

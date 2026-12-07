@@ -6,7 +6,7 @@ site_action.py — act on a weekly update without a terminal (e.g. from a chat b
   preview        build the site as it would go online into a local folder (served as a private
                  preview link; see "preview" in the config)
   add W1234567   add an OpenAlex article (id from UPDATE_REPORT.md) to Selected publications;
-                 if it is listed under Working papers, it is removed from there; rebuilds the preview
+                 working papers are not touched (they come from the CV); rebuilds the preview
   publish --reply "<user's message>"
                  commit everything waiting and push it online (master branch only); refuses
                  unless the message clearly approves (e.g. "publish website", "ok")
@@ -105,10 +105,9 @@ def add(work_id):
     if a is None:
         sys.exit(f"{work_id} is not among the journal articles in {OPENALEX.name} — check the id in the report.")
 
-    # 2a. Split the file into header, selected blocks and working-paper blocks (blocks are blank-line separated)
+    # 2a. Split the file into header and selected blocks (blocks are blank-line separated)
     txt = CURATED.read_text(encoding="utf-8")
-    head, rest = re.split(r"^selected:\n", txt, maxsplit=1, flags=re.M)
-    sel_txt, wp_txt = re.split(r"^working_papers:\n", rest, maxsplit=1, flags=re.M)
+    head, sel_txt = re.split(r"^selected:\n", txt, maxsplit=1, flags=re.M)
     if (a["doi"] and f'doi: "{a["doi"]}"' in sel_txt) or norm_title(a["title"]) in norm_title(sel_txt):
         sys.exit(f"Already in Selected publications: {a['title']}")
 
@@ -120,22 +119,16 @@ def add(work_id):
                       for i, (k, v) in enumerate((k, v) for k, v in fields if v))
 
     sel = [b for b in sel_txt.strip("\n").split("\n\n") if b.strip()]
-    wps = [b for b in wp_txt.strip("\n").split("\n\n") if b.strip()]
 
     # 2c. Insert newest-first: before the first selected entry from an earlier or the same year
     year_of = lambda b: int((re.search(r"^\s*year:\s*(\d{4})", b, re.M) or [0, 0])[1])
     pos = next((i for i, b in enumerate(sel) if year_of(b) <= a["year"]), len(sel))
     sel.insert(pos, entry)
 
-    # 2d. A working paper with the same title has now been published: remove it
-    title_of = lambda b: norm_title((re.search(r'^\s*-?\s*title:\s*"([^"]*)"', b, re.M) or ["", ""])[1])
-    kept = [b for b in wps if title_of(b) != norm_title(a["title"])]
-    moved = len(kept) < len(wps)
-
-    CURATED.write_text(f"{head}selected:\n" + "\n\n".join(sel) + "\n\nworking_papers:\n" + "\n\n".join(kept) + "\n",
-                       encoding="utf-8")
-    print(f"Added to Selected publications: {a['title']} — {a['journal']} {a['year']}"
-          + (" (removed from Working papers)" if moved else "") + ".\nNot online yet: run publish to put it online.")
+    CURATED.write_text(f"{head}selected:\n" + "\n\n".join(sel) + "\n", encoding="utf-8")
+    print(f"Added to Selected publications: {a['title']} — {a['journal']} {a['year']}.\n"
+          "If it was a working paper, move it out of the CV's Current work list too (the website reads it from there).\n"
+          "Not online yet: run publish to put it online.")
     if PREVIEW.get("output_dir"):
         preview()
 
